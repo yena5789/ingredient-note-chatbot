@@ -14,12 +14,15 @@ body {
     "Malgun Gothic", sans-serif;
   background: #f5f3ee;
   color: #2b2b26;
+  -webkit-text-size-adjust: 100%;
 }
 
 .chat-container {
   max-width: 640px;
   margin: 0 auto;
-  min-height: 100vh;
+  /* 모바일 브라우저 주소창 때문에 입력창이 가려지지 않도록 동적 뷰포트 높이 사용 */
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   background: #ffffff;
@@ -30,9 +33,11 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px;
+  gap: 12px;
+  padding: 16px 20px;
   border-bottom: 1px solid #eee;
   background: linear-gradient(135deg, #e8f0e3, #f5f3ee);
+  flex-shrink: 0;
 }
 
 .chat-header h1 {
@@ -62,6 +67,15 @@ body {
   white-space: nowrap;
 }
 
+.settings-btn:focus-visible,
+.load-btn:focus-visible,
+.chat-input button:focus-visible,
+.suggestion-chip:focus-visible,
+.retry-btn:focus-visible {
+  outline: 2px solid #4a7a56;
+  outline-offset: 2px;
+}
+
 .favorites-panel {
   padding: 16px 20px;
   background: #fffdf5;
@@ -69,8 +83,9 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-height: 260px;
+  max-height: 40vh;
   overflow-y: auto;
+  flex-shrink: 0;
 }
 
 .favorite-item {
@@ -93,6 +108,7 @@ body {
   color: #444;
   line-height: 1.5;
   padding-right: 44px;
+  white-space: pre-wrap;
 }
 
 .favorite-remove {
@@ -114,6 +130,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .settings-panel label {
@@ -128,7 +145,7 @@ body {
   padding: 8px;
   border-radius: 8px;
   border: 1px solid #ddd;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .load-btn {
@@ -148,19 +165,39 @@ body {
   margin: 0;
 }
 
+.notice.info {
+  color: #6b6b5f;
+  line-height: 1.5;
+}
+
 .chat-messages {
   flex: 1;
+  min-height: 0;
   padding: 20px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+}
+
+.message-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.message-row.user {
+  align-items: flex-end;
 }
 
 .message {
   display: flex;
   align-items: flex-end;
   gap: 4px;
+  max-width: 100%;
 }
 
 .message.user {
@@ -186,12 +223,13 @@ body {
 }
 
 .bubble {
-  max-width: 75%;
+  max-width: 78%;
   padding: 10px 14px;
   border-radius: 16px;
-  line-height: 1.5;
+  line-height: 1.55;
   font-size: 14px;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .message.user .bubble {
@@ -206,16 +244,219 @@ body {
   border-bottom-left-radius: 4px;
 }
 
+/* --- 출처 유형 배지 --- */
+.src-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.6;
+  padding: 0 6px;
+  margin-right: 4px;
+  border-radius: 6px;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.src-official {
+  background: #dcebe3;
+  color: #2f5d43;
+}
+
+.src-label {
+  background: #e6e9f3;
+  color: #33416b;
+}
+
+.src-study {
+  background: #efe6f4;
+  color: #5b3a72;
+}
+
+.src-agency {
+  background: #e3edf5;
+  color: #2b5573;
+}
+
+.src-general {
+  background: #eceae3;
+  color: #5a5647;
+}
+
+.src-unknown {
+  background: #f7e6e3;
+  color: #8a4033;
+}
+
+/* --- 답변 하단 메타(근거·고지) --- */
+.answer-meta {
+  max-width: 82%;
+  padding-left: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.answer-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.answer-meta-label {
+  font-size: 10px;
+  color: #8a8a7d;
+  margin-right: 2px;
+}
+
+.src-chip {
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #f0efe9;
+  color: #5a5647;
+}
+
+.src-chip.src-official {
+  background: #eaf3ee;
+  color: #2f5d43;
+}
+
+.src-chip.src-study {
+  background: #f4eef8;
+  color: #5b3a72;
+}
+
+.src-chip.src-label {
+  background: #eef0f7;
+  color: #33416b;
+}
+
+.src-chip.src-agency {
+  background: #eaf2f8;
+  color: #2b5573;
+}
+
+.src-chip.src-unknown {
+  background: #fbeae7;
+  color: #8a4033;
+}
+
+.guard-note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #6b6b5f;
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #a09f92;
+}
+
+/* --- 오류 카드 --- */
+.error-card {
+  align-self: flex-start;
+  max-width: 82%;
+  background: #fdf1ee;
+  border: 1px solid #f3d9d2;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #8a4033;
+}
+
+.error-card p {
+  margin: 0 0 8px;
+  line-height: 1.5;
+}
+
+.retry-btn {
+  border: 1px solid #d9a99e;
+  background: #fff;
+  color: #8a4033;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
 .typing {
-  opacity: 0.6;
-  font-style: italic;
+  opacity: 0.7;
+  font-style: normal;
+}
+
+.typing-dots span {
+  animation: blink 1.2s infinite;
+}
+
+.typing-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%,
+  20% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-dots span {
+    animation: none;
+  }
+}
+
+/* --- 입력 영역 --- */
+.suggestion-row {
+  display: flex;
+  gap: 8px;
+  padding: 0 20px 12px;
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.suggestion-chip {
+  border: 1px solid #dfe6da;
+  background: #f7faf5;
+  color: #3f664b;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.suggestion-chip:hover {
+  background: #eef4ea;
 }
 
 .chat-input {
   display: flex;
   gap: 8px;
-  padding: 16px 20px;
+  padding: 12px 16px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
   border-top: 1px solid #eee;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.input-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
 }
 
 .chat-input textarea {
@@ -226,6 +467,28 @@ body {
   border: 1px solid #ddd;
   font-size: 14px;
   font-family: inherit;
+  line-height: 1.5;
+  max-height: 132px;
+}
+
+.chat-input textarea:focus {
+  outline: none;
+  border-color: #4a7a56;
+  box-shadow: 0 0 0 2px rgba(74, 122, 86, 0.15);
+}
+
+.counter {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  font-size: 10px;
+  color: #a09f92;
+  pointer-events: none;
+}
+
+.counter.over {
+  color: #b5533f;
+  font-weight: 600;
 }
 
 .chat-input button {
@@ -236,6 +499,7 @@ body {
   border-radius: 12px;
   cursor: pointer;
   font-size: 14px;
+  min-width: 64px;
 }
 
 .chat-input button:disabled {
@@ -249,6 +513,23 @@ body {
   }
 
   .bubble {
-    max-width: 85%;
+    max-width: 86%;
+  }
+
+  .chat-header {
+    padding: 14px 16px;
+  }
+
+  .chat-messages {
+    padding: 16px;
+  }
+
+  /* iOS는 16px 미만 입력창에서 포커스 시 화면을 확대하므로 16px 유지 */
+  .chat-input textarea {
+    font-size: 16px;
+  }
+
+  .answer-meta {
+    max-width: 90%;
   }
 }
